@@ -13,6 +13,7 @@ following [GoDoc conventions](https://go.dev/doc/comment).
 *Arguments:*
 
 1. (Required) Path to directory where the package is placed
+or target file is to be documented
 2. (Optional) Auto-mode. It defines whether the agent allowed
 to review existing documentation and fix misspellings or typos, as well as optimize it.
 3. (Optional) The name of the target method, function, field, struct
@@ -28,39 +29,39 @@ or something else that is to be documented
 
 - To document all the code in a package
     ```
-    /godoc internal/path/to/directory
+    /godoc internal/path/to/directory_or_file
     ```
 - To document all the code in a package with auto-mode
     ```
-    /godoc internal/path/to/directory auto
+    /godoc internal/path/to/directory_or_file auto
     ```
 - To document all the code in a package in specific language
     ```
-    /godoc internal/path/to/directory Spanish
+    /godoc internal/path/to/directory_or_file Spanish
     ```
 - To document specific method of a struct
     ```
-    /godoc internal/path/to/directory Foo.Bar()
+    /godoc internal/path/to/directory_or_file Foo.Bar()
     ```
 - To document specific method of a struct in specific language
     ```
-    /godoc internal/path/to/directory Foo.Bar() Spanish
+    /godoc internal/path/to/directory_or_file Foo.Bar() Spanish
     ```
 - To document only specific method of a struct in specific language with auto-mode
     ```
-    /godoc internal/path/to/directory auto Foo.Bar() Spanish
+    /godoc internal/path/to/directory_or_file auto Foo.Bar() Spanish
     ```
 - To document only specific function of a package
     ```
-    /godoc internal/path/to/directory Baz()
+    /godoc internal/path/to/directory_or_file Baz()
     ```
 - To document only specific field of a struct
     ```
-    /godoc internal/path/to/directory Foo.bar
+    /godoc internal/path/to/directory_or_file Foo.bar
     ```
 - To document only specific struct in a package
     ```
-    /godoc internal/path/to/directory Foo
+    /godoc internal/path/to/directory_or_file Foo
     ```
 
 ## Requirements
