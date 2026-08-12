@@ -5,7 +5,8 @@ description: Documents all code in a Go package
 
 ## Task
 
-Document ALL code in the specified Go package following GoDoc conventions.
+Document ALL code in the specified Go package
+following [GoDoc conventions](https://go.dev/doc/comment).
 
 ## Input
 
@@ -142,8 +143,8 @@ func (u *User) FullName() string {
 }
 ```
 
-Try to describe each parameter and return value clearly and concisely.
 Show an example if it makes sense.
+Describe side effects, if any.
 Notice if the function may panic and try to explain why.
 
 ```go
@@ -174,33 +175,52 @@ If something matters, put it in the doc comment of the function.
 - Document BOTH exported and unexported types and functions
 - Document type aliases and describe what the alias used for
 - Write in the specified language, or English if none was given
+- Run `go build ./...` on the documented package to verify the changes compile;
+  if build fails, fix the introduced error before finishing
 
 ## Edge cases
 
 - If package comment defined in other file — skip doc.go creation
-- If auto-mode is turned on and there are some comments — do not touch and skip it,
-but still add the doc comment for the function or other target
-- Document embedded fields in structs
+- Skip existing inline comments; only add the missing doc comments. With auto-mode on, additionally review
+and fix existing doc comments for misspellings and clarity
+- If there are more than four parameters (excluding context.Context) or three returns values,
+try to describe each parameter and return value clearly and concisely
+- Document embedded fields only for types declared
+in the same package or package-local aliases.
+Do not re-document imported embedded types
 - Don't document *_test.go files
 - Don't touch //go:generate, //go:build constraints
 
-## Package Example
+## Example
 
 ```go
-package user
-
 // User describes an account in the customer area of an online store.
+//
+// User stores account data and exposes it through public methods.
+// All fields are unexported to keep the state encapsulated.
 type User struct {
     // id stores the stable internal identifier of the user.
+    //
+    // The value is used to reference the user in storage, logs,
+    // and communication between application components.
     id string
 
     // email stores the email address of the user.
+    //
+    // The value is used for authentication, notifications,
+    // and order-related communication.
     email string
 
     // firstName stores the personal name of the user.
+    //
+    // The value is used in the profile and other interface elements
+    // that address the user directly.
     firstName string
 
     // lastName stores the family name of the user.
+    //
+    // The value is used together with firstName when the application
+    // needs to show the full name of the user.
     lastName string
 }
 
