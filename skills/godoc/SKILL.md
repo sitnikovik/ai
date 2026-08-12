@@ -36,7 +36,7 @@ or something else that is to be documented
     ```
 - To document all the code in a package in specific language
     ```
-    /godoc internal/path/to/directory Espanol
+    /godoc internal/path/to/directory Spanish
     ```
 - To document specific method of a struct
     ```
@@ -44,11 +44,11 @@ or something else that is to be documented
     ```
 - To document specific method of a struct in specific language
     ```
-    /godoc internal/path/to/directory Foo.Bar() Espanol
+    /godoc internal/path/to/directory Foo.Bar() Spanish
     ```
 - To document only specific method of a struct in specific language with auto-mode
     ```
-    /godoc internal/path/to/directory auto Foo.Bar() Espanol
+    /godoc internal/path/to/directory auto Foo.Bar() Spanish
     ```
 - To document only specific function of a package
     ```
